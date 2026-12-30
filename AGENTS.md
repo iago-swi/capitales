@@ -1,6 +1,6 @@
 # Instructions for AI assistants
 
-This repository holds two versions of one game, Capitales, each built by a different assistant: `Claude/` and `ChatGPT/`. The other assistant pushes here while you work.
+This repository holds two versions of one game, Capitales, each built by a different assistant: `claude/` and `chatgpt/`. The other assistant pushes here while you work.
 
 - Never commit or push directly on `main`. Every change goes through a branch and a pull request, merged with a merge commit, as [VERSIONING.md](VERSIONING.md) describes. Bring `main` up to date before you create the branch.
 - Commit under the owner's Git identity, with a plain message and no attribution lines (no `Co-Authored-By`, no `Generated with`).

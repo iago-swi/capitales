@@ -6,11 +6,11 @@ there are two ways to answer: name the capital, or place it on the map.
 193 countries, 15 seconds a question, ten questions a game, and a separate
 top-ten list for each mode. Remake of a Visual Basic game from about 1996.
 
-**[Play it in your browser](https://iago-swi.github.io/capitales/Claude/)** · [What changed in each version](CHANGELOG.md)
+**[Play it in your browser](https://iago-swi.github.io/capitales/claude/)** · [What changed in each version](CHANGELOG.md)
 
 | Name | Place |
 | --- | --- |
-| ![Name mode: the outline of Sweden with a marker on Stockholm, and four cities to choose from](screenshot.jpg) | ![Place mode: a guess 61 km from Baghdad, inside the red target circle, scoring 157 points](docs/screenshots/place.jpg) |
+| ![Name mode: the outline of Sweden with a marker on Stockholm, and four cities to choose from](screenshot.jpg) | ![Place mode: a guess 61 km from Baghdad, inside the red target circle, scoring 157 points](docs/captures/place.jpg) |
 
 ## Run it
 
@@ -102,7 +102,7 @@ This section is the overview.
 | `apps/desktop/` | The Electron shell for Windows and Linux, which runs the API in its own process. |
 | `apps/android/` | The Capacitor configuration and the APK build script. |
 | `version.ts` | Reads the version from `package.json` and gives it to the title screen and to the page's `<meta name="version">`. |
-| `screenshot.jpg`, `docs/screenshots/` | The pictures in this README and on the landing page. |
+| `screenshot.jpg`, `docs/captures/` | The pictures in this README and on the landing page. |
 | `docs/superpowers/` | The original design and implementation plan. |
 
 ### Country data
@@ -150,7 +150,7 @@ keep their games in a SQLite file in `%APPDATA%\Capitales` on Windows and
 `apps/single` is `apps/web` with one alias changed: `@capitales/data` points to
 `packages/data-local`, so no code that talks to a server reaches the bundle, and
 every script, style and picture is inlined into one `index.html`. That file is
-what GitHub Pages serves at `/Claude/`; it uses no absolute path, so it works from
+what GitHub Pages serves at `/claude/`; it uses no absolute path, so it works from
 a sub-folder, from a downloaded copy and from a `file://` address. The desktop app
 bundles Chromium, which is why its installers are about 100 MB. The Android app is
 the single file inside Capacitor. Section 14 of [PROJECT.md](PROJECT.md) covers
@@ -174,7 +174,7 @@ For version 1.0.5 `npm run verify` passed and the Android APK was built as a
 release and signed with the Capitales key. The file was inspected, not run: its
 version (1.0.5, code 10005), the game inside it, the v2 and v3 signatures, the
 certificate, the alignment, and that it is not debuggable. It was not installed
-on a phone or an emulator. The online build was last played through for 1.0.3, from a `/Claude/`
+on a phone or an emulator. The online build was last played through for 1.0.3, from a `/claude/`
 sub-folder on a local server: a complete round in **Name** mode, the score still
 listed after a reload, the version on the title screen, and no errors in the
 browser console. The desktop builds were not rebuilt since 1.0.2, and nothing

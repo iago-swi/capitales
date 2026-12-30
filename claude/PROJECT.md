@@ -41,7 +41,7 @@ npm run dev         # the game on http://localhost:5173
 | `npm run package:android` | APK, named after the manifest version. |
 | `npm run icons` | Regenerates the icons from the SVGs. |
 | `npm run build:data` | Re-runs the Natural Earth ETL (rare; outputs are committed). |
-| `node scripts/build-portraits.mjs` | Re-encodes the credit portraits from `assets/portraits/`. |
+| `node scripts/build-portraits.mjs` | Re-encodes the credit portraits from `../assets/input/images/`. |
 | `npm test` | The whole suite — 240 tests, nothing to start first. |
 | `npm run typecheck` | `tsc --noEmit` across every package. |
 | **`npm run verify`** | **The actual gate**: typecheck, tests, and both builds. |
@@ -727,7 +727,7 @@ title would have needed a sentence to say what one word says three times.
 
 ### The portraits
 
-`assets/portraits/` holds the sources; `scripts/build-portraits.mjs` crops them
+`../assets/input/images/`, outside the repository, holds the sources; `scripts/build-portraits.mjs` crops them
 square, scales them and writes `packages/ui/src/portraits.ts`.
 
 **Data URIs**, not files: the APK and the single HTML file have nowhere to fetch

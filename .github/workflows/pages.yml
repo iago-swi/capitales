@@ -1,8 +1,8 @@
 # Publishes https://iago-swi.github.io/capitales/ on every push to main.
 #
 #   /                 the root index.html (landing page)
-#   /Claude/          the Claude version's online build, and its screenshot.jpg
-#   /ChatGPT/         the ChatGPT version's online build, and its screenshot.jpg
+#   /claude/          the Claude version's online build, and its screenshot.jpg
+#   /chatgpt/         the ChatGPT version's online build, and its screenshot.jpg
 #
 # Each version builds in its own job and is maintained by its own assistant. A job
 # that is missing or fails does not stop the other version or the landing page
@@ -24,54 +24,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ---- Claude version: maintained in Claude/ ---------------------------------
+  # ---- Claude version: maintained in claude/ ---------------------------------
   # The single-file build: one index.html with every script, style and picture
   # inlined, and scores in the browser's localStorage. No absolute paths, so it
-  # runs from the /Claude/ sub-folder as it is.
+  # runs from the /claude/ sub-folder as it is.
   claude:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Claude
+        working-directory: claude
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: Claude/package-lock.json
+          cache-dependency-path: claude/package-lock.json
       - run: npm ci
         env:
           # The desktop shell's runtime is not needed for the browser build.
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: npm run build:single
       - run: |
-          mkdir -p ../site-claude/docs/screenshots
+          mkdir -p ../site-claude/docs/captures
           cp apps/single/dist/index.html ../site-claude/index.html
           # The landing page shows both modes: screenshot.jpg (copied by the
           # deploy job) and this one, at the same path as in the repository.
-          cp docs/screenshots/place.jpg ../site-claude/docs/screenshots/place.jpg
+          cp docs/captures/place.jpg ../site-claude/docs/captures/place.jpg
       - uses: actions/upload-artifact@v7
         with:
           name: site-claude
           path: site-claude
           if-no-files-found: error
 
-  # ---- ChatGPT version: maintained in ChatGPT/ -------------------------------
+  # ---- ChatGPT version: maintained in chatgpt/ -------------------------------
   # Vite emits relative URLs for scripts, styles and sql.js WebAssembly, so the
-  # build runs from the /ChatGPT/ sub-folder without a server-side application.
+  # build runs from the /chatgpt/ sub-folder without a server-side application.
   chatgpt:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ChatGPT
+        working-directory: chatgpt
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: ChatGPT/package-lock.json
+          cache-dependency-path: chatgpt/package-lock.json
       - run: npm ci
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
@@ -102,21 +102,21 @@ jobs:
         continue-on-error: true
         with:
           name: site-claude
-          path: build/Claude
+          path: build/claude
 
       - name: Get the ChatGPT build
         uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: site-chatgpt
-          path: build/ChatGPT
+          path: build/chatgpt
 
       - name: Assemble the site
         run: |
           set -euo pipefail
           mkdir -p _site
           cp index.html _site/
-          for v in Claude ChatGPT; do
+          for v in claude chatgpt; do
             if [ -d "build/$v" ] && [ -n "$(ls -A "build/$v")" ]; then
               mkdir -p "_site/$v"
               cp -r "build/$v/." "_site/$v/"

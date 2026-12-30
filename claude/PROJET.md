@@ -44,7 +44,7 @@ npm run dev         # le jeu sur http://localhost:5173
 | `npm run package:android` | APK, nommé d'après la version du manifeste. |
 | `npm run icons` | Régénère les icônes depuis les SVG. |
 | `npm run build:data` | Relance l'ETL Natural Earth (rare, les sorties sont versionnées). |
-| `node scripts/build-portraits.mjs` | Réencode les portraits des crédits depuis `assets/portraits/`. |
+| `node scripts/build-portraits.mjs` | Réencode les portraits des crédits depuis `../assets/input/images/`. |
 | `npm test` | Toute la suite — 240 tests, rien à démarrer avant. |
 | `npm run typecheck` | `tsc --noEmit` sur tous les paquets. |
 | **`npm run verify`** | **Le vrai portail** : typecheck, tests, et les deux compilations. |
@@ -781,7 +781,7 @@ aurait eu besoin d'une phrase pour dire ce qu'un mot dit trois fois.
 
 ### Les portraits
 
-`assets/portraits/` contient les sources ; `scripts/build-portraits.mjs` les
+`../assets/input/images/`, hors du dépôt, contient les sources ; `scripts/build-portraits.mjs` les
 recadre en carré, les met à l'échelle et écrit `packages/ui/src/portraits.ts`.
 
 Des **URI de données**, pas des fichiers : l'APK et le fichier HTML unique n'ont

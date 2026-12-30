@@ -34,7 +34,7 @@ The interface can be switched between English and French at any time with the fl
 ## 3. Project layout
 
 ```text
-ChatGPT/
+chatgpt/
 ├── electron/
 │   ├── main.cjs             Windows process and SQLite-file persistence
 │   └── preload.cjs          Safe bridge between React and Electron
