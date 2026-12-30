@@ -1,8 +1,8 @@
 # Publishes a GitHub release for a version tag, using the matching section of the
 # changelog as release notes. See VERSIONING.md. Adapted from iago-swi/styx.
 #
-#   claude-v1.1.0   ->  Claude/CHANGELOG.md, section "## [1.1.0]", title "Capitales 1.1.0 (Claude)"
-#   chatgpt-v1.0.0  ->  ChatGPT/CHANGELOG.md, section "## [1.0.0]", title "Capitales 1.0.0 (ChatGPT)"
+#   claude-v1.1.0   ->  claude/CHANGELOG.md, section "## [1.1.0]", title "Capitales 1.1.0 (Claude)"
+#   chatgpt-v1.0.0  ->  chatgpt/CHANGELOG.md, section "## [1.0.0]", title "Capitales 1.0.0 (ChatGPT)"
 name: Release
 
 on:
@@ -39,7 +39,7 @@ jobs:
           prefix="${BASH_REMATCH[1]}"
           version="${BASH_REMATCH[2]}"
 
-          # The prefix names a folder, whatever its capitals: chatgpt -> ChatGPT.
+          # The prefix names a folder: chatgpt -> chatgpt/.
           folder="$(find . -mindepth 1 -maxdepth 1 -type d -iname "$prefix" -printf '%f\n' | head -n 1)"
           [[ -n "$folder" ]] || fail "No folder matches the tag prefix '$prefix'"
           log="$folder/CHANGELOG.md"
@@ -68,7 +68,12 @@ jobs:
           # the version, and the folder: "Capitales 1.1.0 (Claude)".
           name="$(grep -m 1 '^# ' "$log" | sed -E 's/^# +//; s/ +changelog$//I' || true)"
           if [[ -z "$name" || "${name,,}" == "changelog" ]]; then name="Capitales"; fi
-          title="$name $version ($folder)"
+          case "${folder,,}" in
+            claude)  label="Claude" ;;
+            chatgpt) label="ChatGPT" ;;
+            *)       label="$folder" ;;
+          esac
+          title="$name $version ($label)"
 
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release edit "$TAG" --title "$title" --notes-file notes.md

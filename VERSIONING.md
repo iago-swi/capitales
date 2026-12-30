@@ -4,8 +4,8 @@ Each version of Capitales in this repository has its own version number, its own
 
 | Game | Folder | Changelog | Tags |
 | --- | --- | --- | --- |
-| Capitales, Claude version | `Claude/` | [Claude/CHANGELOG.md](Claude/CHANGELOG.md) | `claude-vX.Y.Z` |
-| Capitales, ChatGPT version | `ChatGPT/` | [ChatGPT/CHANGELOG.md](ChatGPT/CHANGELOG.md) | `chatgpt-vX.Y.Z` |
+| Capitales, Claude version | `claude/` | [claude/CHANGELOG.md](claude/CHANGELOG.md) | `claude-vX.Y.Z` |
+| Capitales, ChatGPT version | `chatgpt/` | [chatgpt/CHANGELOG.md](chatgpt/CHANGELOG.md) | `chatgpt-vX.Y.Z` |
 
 Published releases: <https://github.com/iago-swi/capitales/releases>
 
@@ -99,4 +99,4 @@ The same command publishes a release for a tag whose workflow run failed.
 
 ## Playing online
 
-The [Pages workflow](.github/workflows/pages.yml) runs on every push to `main`. It builds each version in its own job and publishes the landing page at <https://iago-swi.github.io/capitales/>, with the games under `/Claude/` and `/ChatGPT/`. A version whose build fails is left out of that deployment; the other one is still published.
+The [Pages workflow](.github/workflows/pages.yml) runs on every push to `main`. It builds each version in its own job and publishes the landing page at <https://iago-swi.github.io/capitales/>, with the games under `/claude/` and `/chatgpt/`. A version whose build fails is left out of that deployment; the other one is still published.

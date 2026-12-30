@@ -2,7 +2,7 @@
 
 Name the city marked on the map or tap where a named capital belongs. Each expedition draws ten different countries from a catalogue of 195, with 15 seconds per question and a separate local top ten for each mode.
 
-**[Play it in your browser](https://iago-swi.github.io/capitales/ChatGPT/)** · [What changed in each version](CHANGELOG.md)
+**[Play it in your browser](https://iago-swi.github.io/capitales/chatgpt/)** · [What changed in each version](CHANGELOG.md)
 
 | Name | Place |
 | --- | --- |

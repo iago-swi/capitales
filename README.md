@@ -6,26 +6,26 @@ A capital-cities quiz, built in two versions to compare what different AI assist
 
 | Version | Play | Download | Source and technical notes |
 | --- | --- | --- | --- |
-| Claude | [Play](https://iago-swi.github.io/capitales/Claude/) | [Releases](https://github.com/iago-swi/capitales/releases?q=claude) | [Claude/](Claude/) |
-| ChatGPT | [Play](https://iago-swi.github.io/capitales/ChatGPT/) | [Releases](https://github.com/iago-swi/capitales/releases?q=chatgpt) | [ChatGPT/](ChatGPT/) |
+| Claude | [Play](https://iago-swi.github.io/capitales/claude/) | [Releases](https://github.com/iago-swi/capitales/releases?q=claude) | [claude/](claude/) |
+| ChatGPT | [Play](https://iago-swi.github.io/capitales/chatgpt/) | [Releases](https://github.com/iago-swi/capitales/releases?q=chatgpt) | [chatgpt/](chatgpt/) |
 
 The landing page links to every version that can be played online. Each version is self-contained in its own folder, with its own README.
 
 ## Claude version
 
-Capitales in two modes, in English and French, on 193 countries drawn offline from Natural Earth data. In **Name**, the marker is on the capital and you pick the city out of four. In **Place**, the city is named and you put the marker on the map; distance is measured against the size of the map on screen, so being 57 km out in Switzerland is not scored like 57 km out in Canada. Ten questions a game, 15 seconds each, streak multipliers, and a top ten for each mode, kept in the browser. It also comes as one offline HTML file and as Windows, Linux and Android apps. [Play the Claude version](https://iago-swi.github.io/capitales/Claude/) · [How to play and technical notes](Claude/README.md)
+Capitales in two modes, in English and French, on 193 countries drawn offline from Natural Earth data. In **Name**, the marker is on the capital and you pick the city out of four. In **Place**, the city is named and you put the marker on the map; distance is measured against the size of the map on screen, so being 57 km out in Switzerland is not scored like 57 km out in Canada. Ten questions a game, 15 seconds each, streak multipliers, and a top ten for each mode, kept in the browser. It also comes as one offline HTML file and as Windows, Linux and Android apps. [Play the Claude version](https://iago-swi.github.io/capitales/claude/) · [How to play and technical notes](claude/README.md)
 
 | Name | Place |
 | --- | --- |
-| ![Name mode: the outline of Sweden with a marker on Stockholm, and four cities to choose from](Claude/screenshot.jpg) | ![Place mode: a guess 61 km from Baghdad, inside the red target circle, scoring 157 points](Claude/docs/screenshots/place.jpg) |
+| ![Name mode: the outline of Sweden with a marker on Stockholm, and four cities to choose from](claude/screenshot.jpg) | ![Place mode: a guess 61 km from Baghdad, inside the red target circle, scoring 157 points](claude/docs/captures/place.jpg) |
 
 ## ChatGPT version
 
-Name the city marked on the map or tap where a named capital belongs. Each expedition draws ten different countries from a catalogue of 195, with 15 seconds per question and a separate local top ten for each mode. [Play online](https://iago-swi.github.io/capitales/ChatGPT/) · [Technical notes](ChatGPT/README.md)
+Name the city marked on the map or tap where a named capital belongs. Each expedition draws ten different countries from a catalogue of 195, with 15 seconds per question and a separate local top ten for each mode. [Play online](https://iago-swi.github.io/capitales/chatgpt/) · [Technical notes](chatgpt/README.md)
 
 | Name | Place |
 | --- | --- |
-| ![Name mode with four city choices](ChatGPT/screenshot.jpg) | ![Place mode showing the guess, target and distance](ChatGPT/place.jpg) |
+| ![Name mode with four city choices](chatgpt/screenshot.jpg) | ![Place mode showing the guess, target and distance](chatgpt/place.jpg) |
 
 ## Background
 
@@ -37,8 +37,8 @@ Each version has its own version number. Every change a player can notice is rec
 
 | Version | Changelog | Tags |
 | --- | --- | --- |
-| Claude | [Claude/CHANGELOG.md](Claude/CHANGELOG.md) | `claude-vX.Y.Z` |
-| ChatGPT | [ChatGPT/CHANGELOG.md](ChatGPT/CHANGELOG.md) | `chatgpt-vX.Y.Z` |
+| Claude | [claude/CHANGELOG.md](claude/CHANGELOG.md) | `claude-vX.Y.Z` |
+| ChatGPT | [chatgpt/CHANGELOG.md](chatgpt/CHANGELOG.md) | `chatgpt-vX.Y.Z` |
 
 [VERSIONING.md](VERSIONING.md) explains how a version is numbered and published.
 
@@ -46,8 +46,8 @@ Each version has its own version number. Every change a player can notice is rec
 
 ```text
 capitales/
-|-- Claude/        # version built with Claude
-|-- ChatGPT/       # version built with ChatGPT
+|-- claude/        # version built with Claude
+|-- chatgpt/       # version built with ChatGPT
 |-- .github/       # workflows: publish a release for each version tag, and the site on GitHub Pages
 |-- index.html     # landing page, published at https://iago-swi.github.io/capitales/
 |-- README.md
